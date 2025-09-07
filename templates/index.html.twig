@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Liste des interventions</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 30px;
+            background: #fff;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background: #007bff;
+            color: white;
+        }
+
+        tr:hover {
+            background: #f1f1f1;
+        }
+
+        .etat {
+            font-weight: bold;
+        }
+        .etat.en-cours { color: orange; }
+        .etat.validee { color: green; }
+        .etat.terminee { color: blue; }
+    </style>
+</head>
+<body>
+    <h1>Liste des interventions</h1>
+
+    {% if interventions is empty %}
+        <p>Aucune intervention trouvée.</p>
+    {% else %}
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Référence</th>
+                    <th>Nom</th>
+                    <th>Prénom</th>
+                    <th>Adresse</th>
+                    <th>Téléphone</th>
+                    <th>Email</th>
+                    <th>Description</th>
+                    <th>Date</th>
+                    <th>État</th>
+                    <th>Technicien</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for i in interventions %}
+                    <tr>
+                        <td>{{ i.id }}</td>
+                        <td>{{ i.reference ?? '-' }}</td>
+                        <td>{{ i.nom }}</td>
+                        <td>{{ i.prenom }}</td>
+                        <td>{{ i.adresse }}</td>
+                        <td>{{ i.telephone }}</td>
+                        <td>{{ i.email }}</td>
+                        <td>{{ i.description }}</td>
+                        <td>{{ i.dateIntervention|date('d/m/Y') }}</td>
+                        <td class="etat {{ i.etat|lower|replace({' ': '-'}) }}">{{ i.etat }}</td>
+                        <td>{{ i.technicien }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+</body>
+</html>

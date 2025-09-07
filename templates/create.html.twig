@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nouvelle Intervention</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 50px auto;
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .submit-btn {
+            background-color: #28a745;
+            color: #fff;
+            border: none;
+            padding: 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        .submit-btn:hover {
+            background-color: #218838;
+        }
+
+        @media (max-width: 600px) {
+            form {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .error {
+            color: red;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Créer une intervention</h1>
+        <form id="interventionForm" method="POST" action="{{ path('create') }}">
+            <div>
+                <label for="nom">Nom du client</label>
+                <input type="text" id="nom" name="nom" required>
+                <div class="error" id="nomError"></div>
+            </div>
+            <div>
+                <label for="prenom">Prénom du client</label>
+                <input type="text" id="prenom" name="prenom" required>
+                <div class="error" id="prenomError"></div>
+            </div>
+            <div>
+                <label for="adresse">Adresse</label>
+                <input type="text" id="adresse" name="adresse" required>
+                <div class="error" id="adresseError"></div>
+            </div>
+            <div>
+                <label for="telephone">Téléphone</label>
+                <input type="tel" id="telephone" name="telephone" required pattern="^[0-9]{10}$" placeholder="Ex: 0612345678">
+                <div class="error" id="telephoneError"></div>
+            </div>
+            <div>
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required placeholder="exemple@email.com">
+                <div class="error" id="emailError"></div>
+            </div>
+            <div>
+                <label for="date">Date d'intervention</label>
+                <input type="date" id="date" name="date" required>
+                <div class="error" id="dateError"></div>
+            </div>
+            <div class="full-width">
+                <label for="description">Description de l’intervention</label>
+                <textarea id="description" name="description" rows="4" required></textarea>
+                <div class="error" id="descriptionError"></div>
+            </div>
+            <div class="full-width">
+                <label for="technicien">Technicien</label>
+                <select id="technicien" name="technicien" required>
+                    <option value="">-- Sélectionner un technicien --</option>
+                    <option value="John Doe">John Doe</option>
+                    <option value="Jane Smith">Jane Smith</option>
+                    <option value="Paul Martin">Paul Martin</option>
+                </select>
+                <div class="error" id="technicienError"></div>
+            </div>
+            <div class="full-width">
+                <button type="submit" class="submit-btn">Enregistrer l’intervention</button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        const form = document.getElementById('interventionForm');
+
+        form.addEventListener('submit', function(e) {
+            let valid = true;
+
+            document.querySelectorAll('.error').forEach(el => el.textContent = '');
+
+            if (form.nom.value.trim() === '') {
+                valid = false;
+                document.getElementById('nomError').textContent = 'Veuillez entrer le nom';
+            }
+
+            if (form.prenom.value.trim() === '') {
+                valid = false;
+                document.getElementById('prenomError').textContent = 'Veuillez entrer le prénom';
+            }
+
+            if (form.adresse.value.trim() === '') {
+                valid = false;
+                document.getElementById('adresseError').textContent = 'Veuillez entrer l\'adresse';
+            }
+
+            const telPattern = /^[0-9]{13}$/;
+            if (!telPattern.test(form.telephone.value)) {
+                valid = false;
+                document.getElementById('telephoneError').textContent = 'Numéro invalide (10 chiffres)';
+            }
+
+            if (form.email.value.trim() === '') {
+                valid = false;
+                document.getElementById('emailError').textContent = 'Veuillez entrer un email';
+            }
+
+            if (form.date.value === '') {
+                valid = false;
+                document.getElementById('dateError').textContent = 'Veuillez sélectionner une date';
+            }
+
+            if (form.description.value.trim() === '') {
+                valid = false;
+                document.getElementById('descriptionError').textContent = 'Veuillez entrer une description';
+            }
+
+            if (form.technicien.value === '') {
+                valid = false;
+                document.getElementById('technicienError').textContent = 'Veuillez sélectionner un technicien';
+            }
+
+            if (!valid) e.preventDefault();
+        });
+    </script>
+</body>
+</html>
